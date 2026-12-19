@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 	"time"
 )
 
@@ -81,19 +82,7 @@ type answer struct {
 
 func (o *OpenAI) Recognize(ctx context.Context, image []byte, mimeType string) (Result, error) {
 	dataURL := "data:" + mimeType + ";base64," + base64.StdEncoding.EncodeToString(image)
-	body, err := json.Marshal(map[string]any{
-		"model":           o.model,
-		"response_format": responseFormat,
-		"messages": []any{
-			map[string]any{
-				"role": "user",
-				"content": []any{
-					map[string]any{"type": "text", "text": prompt},
-					map[string]any{"type": "image_url", "image_url": map[string]any{"url": dataURL, "detail": "high"}},
-				},
-			},
-		},
-	})
+	body, err := json.Marshal(requestBody(o.model, dataURL))
 	if err != nil {
 		return Result{}, err
 	}
@@ -120,6 +109,29 @@ func (o *OpenAI) Recognize(ctx context.Context, image []byte, mimeType string) (
 	}
 
 	return parseResponse(raw)
+}
+
+func requestBody(model, dataURL string) map[string]any {
+	body := map[string]any{
+		"model":           model,
+		"response_format": responseFormat,
+		"messages": []any{
+			map[string]any{
+				"role": "user",
+				"content": []any{
+					map[string]any{"type": "text", "text": prompt},
+					map[string]any{"type": "image_url", "image_url": map[string]any{"url": dataURL, "detail": "high"}},
+				},
+			},
+		},
+	}
+	// gpt-6-luna и другие reasoning-модели по умолчанию «размышляют» (medium) — для чтения цифр
+	// с экрана это лишнее время и деньги. Старые gpt-4* параметр reasoning_effort не принимают,
+	// поэтому его не шлём, если в OPENAI_MODEL на сервере ещё стоит gpt-4.1.
+	if !strings.HasPrefix(model, "gpt-4") {
+		body["reasoning_effort"] = "none"
+	}
+	return body
 }
 
 func parseResponse(raw []byte) (Result, error) {

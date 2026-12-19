@@ -38,7 +38,7 @@ TEST_MONGODB_URI='mongodb://localhost:57017' go test ./internal/storage
 ## Переменные окружения
 
 Обязательные: `TELEGRAM_TOKEN`, `MONGODB_URI`, `OPENAI_API_KEY`. `ADMIN_USER_ID` — администратор (доступ всегда, `/newuser`, `/users`, `/deluser`, запросы доступа с кнопкой). `ALLOWED_USER_IDS` (через запятую) — при старте добавляются в `allowed_users`, если их там нет; основной список — в базе.
-Необязательные: `PILL_SCHEDULE` (при старте переносится в базу тем, у кого расписания нет, но есть история `pill_days`; остальным пишется «выключено» — у новых пользователей напоминаний нет), `PILL_CUTOFF` (12:00), `PILL_REPEAT` (10m), `MONGODB_DATABASE` (pressurebot), `OPENAI_MODEL` (gpt-4.1), `TZ` (Asia/Jerusalem), `TREND_HALF_LIFE` (72h), `SESSION_TIMEOUT` (20m).
+Необязательные: `PILL_SCHEDULE` (при старте переносится в базу тем, у кого расписания нет, но есть история `pill_days`; остальным пишется «выключено» — у новых пользователей напоминаний нет), `PILL_CUTOFF` (12:00), `PILL_REPEAT` (10m), `MONGODB_DATABASE` (pressurebot), `OPENAI_MODEL` (gpt-6-luna), `TZ` (Asia/Jerusalem), `TREND_HALF_LIFE` (72h), `SESSION_TIMEOUT` (20m).
 
 ## Соглашения
 
