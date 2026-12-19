@@ -101,7 +101,7 @@ func main() {
 	}
 	log.Printf("запущен как @%s", api.Self.UserName)
 
-	b := bot.New(api, recognize.NewOpenAI(openAIKey, env("OPENAI_MODEL", "gpt-4.1")), st, bot.Config{
+	b := bot.New(api, recognize.NewOpenAI(openAIKey, env("OPENAI_MODEL", "gpt-6-luna")), st, bot.Config{
 		Access:         acl,
 		Location:       loc,
 		TrendHalfLife:  halfLife,

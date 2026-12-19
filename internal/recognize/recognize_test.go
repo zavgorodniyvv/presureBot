@@ -81,3 +81,13 @@ func TestRecognizeHTTPError(t *testing.T) {
 		t.Errorf("ожидали ошибку HTTP, получили %v", err)
 	}
 }
+
+func TestRequestBodyReasoningEffort(t *testing.T) {
+	if got := requestBody("gpt-6-luna", "data:x")["reasoning_effort"]; got != "none" {
+		t.Errorf("gpt-6-luna: reasoning_effort = %v, want none", got)
+	}
+	// Старые модели параметр не принимают — пока на сервере OPENAI_MODEL=gpt-4.1, его быть не должно.
+	if _, ok := requestBody("gpt-4.1", "data:x")["reasoning_effort"]; ok {
+		t.Errorf("gpt-4.1: reasoning_effort не должен отправляться")
+	}
+}
